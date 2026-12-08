@@ -1,0 +1,83 @@
+:root {
+  --inset: clamp(18px, 3.2vw, 64px);
+  --ease: cubic-bezier(.22,.68,.25,1);
+  font: 16px/1.35 var(--font-primary);
+  color: var(--foreground);
+  background: var(--background);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header {
+  height: 72px;
+  margin-inline: var(--inset);
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.brand { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -.025em }
+p { margin: 0; font-size: .8125rem; color: rgb(32 32 32 / 65%) }
+.choices {
+  min-height: calc(100svh - 72px);
+  padding: 0 var(--inset) 30px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --entry-color: var(--color-blue);
+  text-align: center;
+  gap: clamp(32px,6.5vh,78px);
+  padding: calc(3vw + clamp(32px,7vh,84px)) 2vw 3vw;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.choice img {
+  width: 100%;
+  height: clamp(230px,43vh,520px);
+  object-fit: contain;
+  transition: transform 330ms var(--ease);
+}
+.choice h2 {
+  transition: color 240ms ease;
+  margin: 0;
+  font-size: clamp(24px,2.6vw,44px);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+}
+.choice p { margin-top: 8px }
+.choice-ecology { --entry-color: var(--color-red) }
+.choice:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.choice:focus-visible h2, .choice:active h2 { color: var(--entry-color) }
+@media (hover:hover) and (pointer:fine) {
+  .choice:hover h2 { color: var(--entry-color) }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .choice:hover img { transform: translateY(-8px) scale(1.035) }
+}
+@media (max-width:620px) {
+  header { height: 56px }
+  .masthead { gap: 12px }
+  .brand { font-size: 27px }
+  header p { font-size: .75rem }
+  .choices { min-height: calc(100svh - 56px); grid-template-columns: minmax(0,1fr); padding-bottom: 12px }
+  .choice { gap: 22px; padding: 22px 0 10px }
+  .choice img { height: clamp(120px,24svh,260px) }
+  .choice p { margin-top: 4px }
+}
+@media (max-height:500px) and (min-width:621px) {
+  header { height: 48px }
+  .choices { min-height: calc(100svh - 48px); padding-bottom: 12px }
+  .choice { gap: 10px; padding: 6px 15px }
+  .choice img { height: 40svh }
+}
+@media (prefers-reduced-motion:reduce) {
+  .choice img, .choice h2 { transition: none }
+}
