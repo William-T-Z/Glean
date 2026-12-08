@@ -1,0 +1,71 @@
+.experience-caption {
+  margin: 0 var(--pad);
+  padding-top: 14px;
+  font: 400 14px/1.4 var(--font-primary);
+  color: var(--muted);
+  flex: none;
+}
+.experience-caption .statusbox { font: inherit }
+.product #overview-caption { display: none }
+body:not(.product) .console { justify-content: flex-end }
+body:not(.product) #system { justify-content: flex-end }
+body:not(.product) #system .primary { order: 1 }
+.eco header #reset { margin-left: auto; padding-inline: 12px; white-space: nowrap }
+.stage-nav, nav.desk.stage-nav {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 0;
+  margin: 0 var(--pad);
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.stage-nav button, nav.desk.stage-nav button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 67px;
+  font: 400 17px/1.1 var(--font-primary);
+  padding: 0 3px;
+  background: transparent;
+}
+.stage-nav button[aria-pressed=true], nav.desk.stage-nav button[aria-pressed=true] { font-weight: 600 }
+.stage-nav button[aria-pressed=true]::before {
+  content: ''; position: absolute; height: 3px; width: min(54px,72%);
+  left: 50%; bottom: 6px; transform: translateX(-50%); background: var(--accent);
+}
+.stage-nav button:hover, nav.desk.stage-nav button:hover { background: var(--hover) }
+.mobile-stage { display: none }
+@media(max-width:620px),(max-height:510px) {
+  .stage-nav, nav.desk.stage-nav { margin-inline: 6px }
+  .stage-nav button, nav.desk.stage-nav button { font-size: 14px; min-height: 46px }
+  .stage-nav button[aria-pressed=true]::before,nav.desk.stage-nav [aria-pressed=true]::before { bottom: 2px }
+  .experience-caption { padding-top: 8px }
+}
+@media(max-width:620px){.eco header #reset{font-size:14px;padding:0}}
+@media(max-width:360px){.stage-nav button, nav.desk.stage-nav button{font-size:13px}.eco header{gap:8px}}
+
+#overview-caption { position:relative; padding:0; z-index:1; pointer-events:none }
+#overview-caption .statusbox { position:absolute; top:14px; left:0 }
+
+.park-playback {
+  margin: 0 var(--pad);
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap:wrap;
+}
+.park-playback, #system.ui-actions { gap:5px }
+.park-playback button { min-height:44px; padding:0 12px; font-size:14px }
+.park-playback :is(#run,#toggle,#drill), #system :is(#run,#toggle) {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:var(--control-height); padding-block:0; border:0;
+  padding-inline:20px; font:var(--type-regular) var(--type-tab)/1.35 var(--font-primary);
+  background:var(--foreground); color:var(--background);
+  border-bottom:var(--action-stripe) solid var(--accent)
+}
+.park-playback :is(#run,#toggle,#drill):hover, #system :is(#run,#toggle):hover { background:var(--control-hover) }
+@media(max-width:620px){.park-playback{margin-inline:18px;padding-bottom:4px}}
+@media(max-height:510px) and (min-width:621px){.park-playback{padding-bottom:6px}}
+

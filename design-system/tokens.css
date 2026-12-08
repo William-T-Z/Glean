@@ -1,0 +1,46 @@
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../assets/host-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --font-primary: "Host Grotesk", Arial, sans-serif;
+  --color-light: #F1F1F1;
+  --color-dark: #202020;
+  --color-blue: #2677FE;
+  --color-red: #F25550;
+  --background: var(--color-light);
+  --foreground: var(--color-dark);
+  --accent: var(--color-blue);
+  --alert: var(--color-red);
+  --muted: #555;
+  --rule: #aaa;
+  --hover: #e5e5e5;
+  --label-size: .875rem;
+  font-synthesis: none;
+}
+
+header .experience-heading {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 31px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+
+:root {
+  --u1:4px; --u2:8px; --u3:12px; --u4:16px; --u6:24px; --u8:32px;
+  --control-height:44px; --type-tab:1rem; --type-control:.875rem; --type-meta:.8125rem;
+  --control-edge:#818181; --disabled-bg:#dedede; --disabled-fg:var(--muted);
+  --type-regular:400; --type-medium:500;
+  --control-border:1px; --control-radius:0;
+  --mode-indicator-width:3px;
+  --action-stripe:3px;
+  --slider-thumb:16px; --slider-track:4px; --focus-width:2px;
+  --control-hover:#383838; --motion-duration:160ms; --motion-ease:ease;
+  --active-brightness:.92; --disabled-opacity:.55; --layer-control:1;
+  --compact-width:620px; --compact-height:510px;
+}
